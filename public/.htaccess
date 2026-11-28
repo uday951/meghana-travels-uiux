@@ -1,0 +1,31 @@
+# Hostinger (Apache/LiteSpeed) settings for the static export in /out.
+# Copied into out/ automatically by `npm run build`; upload it with the rest of out/.
+
+# Modern image formats: some servers don't know these types yet, so images
+# can fail to show (or download instead of display) without them.
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Cache images, fonts and hashed JS/CSS for a long time (file names change when content changes)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Compress text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+ErrorDocument 404 /404.html

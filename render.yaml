@@ -1,0 +1,23 @@
+# Render Blueprint: deploys the homepage as a Render "Static Site" (free tier).
+# Render reads this when you choose New → Blueprint and pick the repository.
+services:
+  - type: web
+    name: meghana-travels
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+    headers:
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /assets/img/*
+        name: Cache-Control
+        value: public, max-age=2592000
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

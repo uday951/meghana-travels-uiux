@@ -1,0 +1,92 @@
+/* =========================================================================
+   Meghana Travels: design tokens
+   Brand colours were sampled from the official logo (assets/img/logo-full.png):
+     navy #13264F · red #D13232 · gold #F8A220
+   Derived shades are tuned so text pairs pass WCAG 2.2 AA (see README).
+   ========================================================================= */
+:root {
+  /* Colour: brand */
+  --brand-navy-900: #0A1633;
+  --brand-navy: #13264F;          /* primary (sampled) */
+  --brand-navy-500: #2B4680;
+  --brand-navy-100: #DCE3F0;
+  --brand-navy-50: #F1F4FA;
+  --brand-red: #D13232;           /* actions + active states only (sampled) */
+  --brand-red-700: #AE2525;       /* hover: about 8% darker */
+  --brand-red-50: #FDECEC;
+  --brand-gold: #F8A220;          /* accents only, never body text (sampled) */
+  --brand-gold-600: #D4861A;
+
+  /* Colour: neutrals + status */
+  --white: #FFFFFF;
+  --paper: #F8F7F4;
+  --ink: #141B2D;
+  --slate: #5B6478;
+  --line: #E3E6EE;
+  --success: #1E8E5A;
+  --warning: #B7791F;
+
+  /* Scene-only colours (used inside illustrated scenes, never for UI) */
+  --scene-land: #F4F1EA;
+  --scene-field: #DCE6D3;
+  --scene-water: #CFE0EE;
+  --scene-asphalt: var(--brand-navy);
+
+  /* Typography */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Anek Telugu", sans-serif; /* phase 2 */
+
+  --fs-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);      /* 40 → 72 */
+  --fs-h2: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);      /* 32 → 52 */
+  --fs-h3: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);    /* 22 → 28 */
+  --fs-subtitle: clamp(1.0625rem, 1rem + .3vw, 1.25rem); /* 17 → 20 */
+  --fs-eyebrow: clamp(.75rem, .73rem + .1vw, .8125rem);  /* 12 → 13 */
+  --fs-body: 1rem;
+  --fs-label: .75rem;
+  --fs-button: 1rem;
+  --fs-value: 1.125rem;
+  --tracking-display: -0.01em;
+  --tracking-caps: 0.12em;
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  /* Spacing: 8pt scale (plus a 4px half step) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 40px; --s-8: 48px; --s-9: 64px; --s-10: 80px; --s-11: 96px; --s-12: 128px; --s-13: 160px;
+  --section-pad: clamp(64px, 4rem + 6vw, 160px);
+
+  /* Layout */
+  --container: 1280px;
+  --cinema: 1360px;
+  --gutter: 24px;
+  --heading-max: 760px;
+  --header-h: 72px;
+  --header-h-compact: 64px;
+
+  /* Radii */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Shadows: subtle and navy-tinted */
+  --shadow-cinema: 0 30px 60px -20px rgba(19, 38, 79, .25);
+  --shadow-panel: 0 24px 48px -24px rgba(19, 38, 79, .28), 0 2px 6px rgba(19, 38, 79, .06);
+  --shadow-pop: 0 12px 32px -12px rgba(19, 38, 79, .3);
+  --shadow-sm: 0 1px 2px rgba(19, 38, 79, .08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 150ms; --dur: 240ms; --dur-slow: 600ms;
+
+  /* Focus */
+  --focus-ring: 3px solid var(--brand-gold);
+  --focus-offset: 2px;
+
+  /* Z layers */
+  --z-road: 0; --z-content: 1; --z-bus: 5; --z-rail: 40; --z-header: 50; --z-mobilebar: 60; --z-dialog: 80;
+}
+
+@media (max-width: 767px) {
+  :root { --gutter: 16px; --header-h: 64px; --header-h-compact: 56px; }
+}
